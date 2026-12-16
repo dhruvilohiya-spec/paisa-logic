@@ -4,35 +4,43 @@
   "beats": [
     {
       "text": "Chai costs ten rupees. Café coffee costs two hundred. Same milk. So why?",
-      "query": "chai glass india"
+      "query": "chai glass india",
+      "image": "a glass of hot chai on the left and a fancy iced coffee on the right, split scene, indian street and cafe"
     },
     {
       "text": "Count what's inside the cup.",
-      "query": "chai making india"
+      "query": "chai making india",
+      "image": "a hand pointing into a steaming cup of milk tea, close up"
     },
     {
       "text": "Milk, sugar, tea, and gas. Only a few rupees.",
-      "query": "tea leaves sugar kitchen"
+      "query": "tea leaves sugar kitchen",
+      "image": "four simple ingredients: milk, sugar, tea leaves and a gas flame, arranged neatly"
     },
     {
       "text": "The stall has no big rent, no waiter. The owner does every job.",
-      "query": "tea stall india"
+      "query": "tea stall india",
+      "image": "a small roadside chai stall in india, one smiling man doing everything, no staff"
     },
     {
       "text": "One big pot fills dozens of cups.",
-      "query": "tea kettle india"
+      "query": "tea kettle india",
+      "image": "a huge pot of chai boiling over a stove with dozens of small glasses lined up"
     },
     {
       "text": "The café sells you the chair, the cool air, and the Wi-Fi.",
-      "query": "cafe interior laptop"
+      "query": "cafe interior laptop",
+      "image": "a cosy modern cafe with a comfortable chair, air conditioner and wifi symbol"
     },
     {
       "text": "So ten rupees isn't cheap. It's a price with nothing extra in it.",
-      "query": "tea cup steam closeup"
+      "query": "tea cup steam closeup",
+      "image": "a single steaming glass of chai glowing, minimal background, warm light"
     },
     {
       "text": "Tomorrow: why ninety nine feels cheaper than a hundred. Follow Paisa Logic.",
-      "query": "price tag shop"
+      "query": "price tag shop",
+      "image": "a price tag showing the number 99 next to a price tag showing 100"
     }
   ],
   "sources": [],

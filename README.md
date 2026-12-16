@@ -60,3 +60,7 @@ cover frame from the first two seconds, where the hook text shows.
 ## Daily run (optional)
 
 A scheduled run can call `python make.py "<today's topic>"` from `topics.txt`.
+
+## Optional: AI-drawn scenes (experimental)
+
+`genimg.py` draws one picture per scene with SDXL-Turbo on a Mac (needs Python 3.12 and a 7 GB model download). It is not wired into `make.py` yet; the default run uses openly licensed photos.

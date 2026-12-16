@@ -6,31 +6,38 @@
   "beats": [
     {
       "text": "Ninety nine rupees. A hundred rupees. Only one rupee apart. So why does one feel cheaper?",
-      "query": "indian grocery shop"
+      "query": "indian grocery shop",
+      "image": "two price tags side by side, one reads 99 and one reads 100, shop shelf background"
     },
     {
       "text": "Your eyes read prices from the left.",
-      "query": "indian market stall"
+      "query": "indian market stall",
+      "image": "a big eye looking at a price tag, reading from left to right with an arrow"
     },
     {
       "text": "You see the nine first, and your brain files it as ninety something.",
-      "query": "indian vegetable market"
+      "query": "indian vegetable market",
+      "image": "a brain holding the digit 9, thinking of ninety something"
     },
     {
       "text": "The hundred starts with a one, and suddenly it's a new level.",
-      "query": "indian rupee coins"
+      "query": "indian rupee coins",
+      "image": "the number 100 as a tall glowing step above the number 99, staircase"
     },
     {
       "text": "Shops know this, so prices end in nine everywhere.",
-      "query": "supermarket shelf"
+      "query": "supermarket shelf",
+      "image": "an indian shop shelf filled with products all with prices ending in 9"
     },
     {
       "text": "Next time, round it up in your head. Ninety nine is a hundred.",
-      "query": "indian rupee notes"
+      "query": "indian rupee notes",
+      "image": "a hand rounding the price 99 up to 100 with a pencil"
     },
     {
       "text": "Tomorrow: why a samosa costs more at the airport. Follow Paisa Logic.",
-      "query": "samosa"
+      "query": "samosa",
+      "image": "a golden samosa on a plate at an airport, small price tag"
     }
   ]
 }
