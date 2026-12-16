@@ -1,6 +1,9 @@
 # Paisa Logic
 
-An Instagram Reels page that explains why everyday things cost what they cost, in
+**Live video:** https://youtube.com/shorts/A9TBDr8tm24  
+**Channel:** Paisa Logic, `@PaisaLogicDaily` on YouTube
+
+A YouTube Shorts page that explains why everyday things cost what they cost, in
 30 seconds. This repo makes the videos: one command in, one vertical MP4 out.
 
 ```
@@ -47,7 +50,7 @@ See [PLAYBOOK.md](PLAYBOOK.md). Short version: open with a puzzle (dopamine),
 speak to one person in a warm voice about a shared everyday thing (oxytocin),
 change the picture every 2 to 3 seconds, pay off the puzzle, then tease tomorrow.
 
-## Posting to Instagram
+## Posting to YouTube Shorts / Instagram Reels
 
 The video is made for Reels: 9:16, 1080x1920, under 90 seconds. Captions stay
 inside the Reels safe zone: below the top bar, above the caption and username

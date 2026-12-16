@@ -6,7 +6,7 @@ Voice: a curious friend, warm, never a lecture. Always say "you" and "we".
 A note on the science. Dopamine and oxytocin cannot be measured in a viewer, and
 the research is partly contested. Treat everything below as design habits taken
 from psychology research on curiosity, reward and trust. They are tested by
-watch-time and shares in Instagram Insights, not by theory.
+watch-time in YouTube Studio, not by theory.
 
 ## Dopamine: make the brain want the next second
 
