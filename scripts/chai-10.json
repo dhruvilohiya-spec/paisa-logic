@@ -1,0 +1,40 @@
+{
+  "title": "Why chai costs ₹10",
+  "hook_text": "CHAI = ₹10\nCAFÉ COFFEE = ₹200\nWHY?",
+  "beats": [
+    {
+      "text": "Chai costs ten rupees. Café coffee costs two hundred. Same milk. So why?",
+      "query": "tea pouring cup street"
+    },
+    {
+      "text": "Count what's inside the cup.",
+      "query": "milk boiling pot"
+    },
+    {
+      "text": "Milk, sugar, tea, and gas. Only a few rupees.",
+      "query": "tea leaves sugar kitchen"
+    },
+    {
+      "text": "The stall has no big rent, no waiter. The owner does every job.",
+      "query": "roadside tea stall india"
+    },
+    {
+      "text": "One big pot fills dozens of cups.",
+      "query": "chai kettle stove"
+    },
+    {
+      "text": "The café sells you the chair, the cool air, and the Wi-Fi.",
+      "query": "cafe interior laptop"
+    },
+    {
+      "text": "So ten rupees isn't cheap. It's a price with nothing extra in it.",
+      "query": "tea cup steam closeup"
+    },
+    {
+      "text": "Tomorrow: why ninety nine feels cheaper than a hundred. Follow Paisa Logic.",
+      "query": "price tag shop"
+    }
+  ],
+  "sources": [],
+  "note": "Illustrative reasoning, not sourced statistics. No exact figures are claimed beyond the two headline prices, which are typical street and café prices and should be described as 'typical'."
+}
