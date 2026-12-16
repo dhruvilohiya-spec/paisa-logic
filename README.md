@@ -1,6 +1,6 @@
 # Paisa Logic
 
-**Live video:** https://youtube.com/shorts/A9TBDr8tm24  
+**Live videos:** https://youtube.com/shorts/A9TBDr8tm24 (99 vs 100) and https://youtube.com/shorts/WrdkS64st48 (airport samosa, AI-drawn scenes)  
 **Channel:** Paisa Logic, `@PaisaLogicDaily` on YouTube
 
 A YouTube Shorts page that explains why everyday things cost what they cost, in
@@ -64,6 +64,6 @@ cover frame from the first two seconds, where the hook text shows.
 
 A scheduled run can call `python make.py "<today's topic>"` from `topics.txt`.
 
-## Optional: AI-drawn scenes (experimental)
+## AI-drawn scenes
 
-`genimg.py` draws one picture per scene with SDXL-Turbo on a Mac (needs Python 3.12 and a 7 GB model download). It is not wired into `make.py` yet; the default run uses openly licensed photos.
+`genimg.py` draws one picture per scene with SDXL-Turbo on a Mac (needs Python 3.12 and a 7 GB model download). `make.py` uses the pictures in `scenes/<name>/` when they exist (run `genimg.py` first); otherwise it falls back to openly licensed photos. The airport samosa video was made this way.

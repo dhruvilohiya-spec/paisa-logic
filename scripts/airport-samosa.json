@@ -1,0 +1,16 @@
+{
+  "title": "Why an airport samosa costs ten times more",
+  "hook_text": "STREET SAMOSA: ABOUT ₹15\nAIRPORT SAMOSA: ABOUT ₹150\nWHY?",
+  "sources": [],
+  "note": "Rough numbers only, worded as 'about'. The reasons (rent, staff, captive customers) are general, not claims about one named shop.",
+  "beats": [
+    {"text": "A street samosa costs about fifteen rupees. At the airport, ten times more. Same samosa. So why?", "query": "samosa", "image": "a golden samosa on a plate, street stall on the left and an airport food court on the right, split scene"},
+    {"text": "Start with the rent.", "query": "airport shop", "image": "a small shop inside a busy modern airport terminal, glowing storefront"},
+    {"text": "Airport shops pay huge rent for every tiny corner.", "query": "airport", "image": "a tiny food kiosk squeezed in an airport corner with a giant price tag floating above it"},
+    {"text": "Add the staff, the security checks, and the late night shifts.", "query": "airport staff", "image": "airport food worker in uniform behind a counter at night, security scanner in the background"},
+    {"text": "And then there's you. Hungry, and you can't leave.", "query": "traveller", "image": "a tired hungry traveller with a suitcase standing at the airport gate, looking at a food counter"},
+    {"text": "Shops call that a captive customer. They know it.", "query": "customer", "image": "a hungry traveller inside a glass box labeled nothing, shop counter outside, playful concept"},
+    {"text": "So you're not paying for the samosa. You're paying for the spot.", "query": "samosa", "image": "a single golden samosa on a golden pedestal spotlight, airport background blurred"},
+    {"text": "Tomorrow: why movie popcorn costs more than the ticket. Follow Paisa Logic.", "query": "popcorn", "image": "a giant bucket of popcorn next to a small movie ticket, cinema background"}
+  ]
+}

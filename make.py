@@ -125,6 +125,7 @@ def pexels_clip(query, key):
 
 
 USED, CREDITS = set(), []
+SCENE_DIR = [None]  # set in main(): scenes/<slug>/ holds AI-drawn pictures from genimg.py
 
 
 def openverse_image(query):
@@ -160,8 +161,10 @@ def openverse_image(query):
 def make_segment(i, part, query, key, work):
     seg = work / ("seg%02d.mp4" % i)
     d = "%.3f" % part["dur"]
-    clip = pexels_clip(query, key) if key else None
-    img = None if clip else openverse_image(query)
+    ai = SCENE_DIR[0] / ("beat%02d.png" % i) if SCENE_DIR[0] else None
+    ai = ai if ai and ai.exists() else None
+    clip = None if ai else (pexels_clip(query, key) if key else None)
+    img = ai or (None if clip else openverse_image(query))
     vf_fit = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,"
               "eq=brightness=-0.08:saturation=1.1,setsar=1" % (W, H, W, H, FPS))
     if clip:
@@ -170,7 +173,7 @@ def make_segment(i, part, query, key, work):
     elif img:  # photo with a slow zoom (in on even beats, out on odd) so it moves
         BW, BH = int(W * 1.25), int(H * 1.25)
         z = "min(1+0.0012*on,1.2)" if i % 2 == 0 else "max(1.2-0.0012*on,1)"
-        vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,"
+        vf = ("scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,setsar=1,"
               "zoompan=z='%s':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=%dx%d:fps=%d,"
               "eq=brightness=-0.10:saturation=1.15" % (BW, BH, BW, BH, z, W, H, FPS))
         cmd = ["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(img), "-t", d,
@@ -284,6 +287,7 @@ def main():
         (ROOT / "scripts" / (slug + ".json")).write_text(json.dumps(script, ensure_ascii=False, indent=2))
     work = ROOT / "work" / slug
     work.mkdir(parents=True, exist_ok=True)
+    SCENE_DIR[0] = ROOT / "scenes" / Path(arg).stem
 
     print("1/4 voice ...")
     parts, total = make_voice(script["beats"], work)
