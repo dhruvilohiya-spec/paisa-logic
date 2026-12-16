@@ -4,11 +4,11 @@
   "beats": [
     {
       "text": "Chai costs ten rupees. Café coffee costs two hundred. Same milk. So why?",
-      "query": "tea pouring cup street"
+      "query": "chai glass india"
     },
     {
       "text": "Count what's inside the cup.",
-      "query": "milk boiling pot"
+      "query": "chai making india"
     },
     {
       "text": "Milk, sugar, tea, and gas. Only a few rupees.",
@@ -16,11 +16,11 @@
     },
     {
       "text": "The stall has no big rent, no waiter. The owner does every job.",
-      "query": "roadside tea stall india"
+      "query": "tea stall india"
     },
     {
       "text": "One big pot fills dozens of cups.",
-      "query": "chai kettle stove"
+      "query": "tea kettle india"
     },
     {
       "text": "The café sells you the chair, the cool air, and the Wi-Fi.",

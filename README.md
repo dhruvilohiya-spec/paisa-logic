@@ -34,7 +34,7 @@ The finished video lands in `output/`. Scripts are saved to `scripts/`.
 |---|---|---|
 | Script | `claude -p`, following `PLAYBOOK.md` | your Claude plan |
 | Voice | edge-tts, Indian English voice, gives word timings | free |
-| Visuals | Pexels stock video (or gradients with no key) | free |
+| Visuals | Pexels stock video with a key; with no key, openly licensed photos from Openverse with a slow zoom (credits in `output/<name>.credits.txt`) | free |
 | Captions | ASS subtitles, one highlighted word at a time, burned in | free |
 | Video | ffmpeg, 1080x1920, 30 fps | free |
 | Music | a soft synthesized pad, so no copyright issues | free |

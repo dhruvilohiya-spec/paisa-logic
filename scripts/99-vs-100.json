@@ -1,0 +1,36 @@
+{
+  "title": "Why ₹99 feels cheaper than ₹100",
+  "hook_text": "₹99 vs ₹100\nONE RUPEE.\nWHY DOES IT WORK?",
+  "sources": [],
+  "note": "Explains the left-digit effect in plain words. No statistics, so no sources needed.",
+  "beats": [
+    {
+      "text": "Ninety nine rupees. A hundred rupees. Only one rupee apart. So why does one feel cheaper?",
+      "query": "indian grocery shop"
+    },
+    {
+      "text": "Your eyes read prices from the left.",
+      "query": "indian market stall"
+    },
+    {
+      "text": "You see the nine first, and your brain files it as ninety something.",
+      "query": "indian vegetable market"
+    },
+    {
+      "text": "The hundred starts with a one, and suddenly it's a new level.",
+      "query": "indian rupee coins"
+    },
+    {
+      "text": "Shops know this, so prices end in nine everywhere.",
+      "query": "supermarket shelf"
+    },
+    {
+      "text": "Next time, round it up in your head. Ninety nine is a hundred.",
+      "query": "indian rupee notes"
+    },
+    {
+      "text": "Tomorrow: why a samosa costs more at the airport. Follow Paisa Logic.",
+      "query": "samosa"
+    }
+  ]
+}

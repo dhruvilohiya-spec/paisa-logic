@@ -124,16 +124,58 @@ def pexels_clip(query, key):
     return None
 
 
+USED, CREDITS = set(), []
+
+
+def openverse_image(query):
+    """No key needed: an openly licensed photo matching the beat, from Openverse."""
+    CACHE.mkdir(exist_ok=True)
+    url = "https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(
+        {"q": query, "page_size": 12, "license_type": "commercial", "mature": "false"})
+    req = urllib.request.Request(url, headers={"User-Agent": "paisa-logic"})
+    try:
+        data = json.load(urllib.request.urlopen(req, timeout=30))
+    except Exception as e:
+        print("    openverse failed for %r: %s" % (query, e))
+        return None
+    for r in data.get("results", []):
+        if r["url"] in USED or (r.get("height") or 0) < 600:
+            continue
+        f = CACHE / (slugify(r["id"]) + ".jpg")
+        try:
+            if not f.exists():
+                req = urllib.request.Request(r["url"], headers={"User-Agent": "paisa-logic"})
+                f.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+            subprocess.run(["ffprobe", "-v", "error", str(f)], check=True)
+        except Exception:
+            continue
+        USED.add(r["url"])
+        CREDITS.append("%s by %s, %s %s, %s" % (r.get("title") or "photo", r.get("creator") or "unknown",
+                                               r["license"].upper(), r.get("license_version") or "",
+                                               r.get("foreign_landing_url") or r["url"]))
+        return f
+    return None
+
+
 def make_segment(i, part, query, key, work):
     seg = work / ("seg%02d.mp4" % i)
     d = "%.3f" % part["dur"]
     clip = pexels_clip(query, key) if key else None
+    img = None if clip else openverse_image(query)
     vf_fit = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,"
               "eq=brightness=-0.08:saturation=1.1,setsar=1" % (W, H, W, H, FPS))
     if clip:
         cmd = ["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(clip), "-t", d, "-vf", vf_fit,
                "-an", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(seg)]
-    else:  # no key: slow moving colour gradient so the video still works
+    elif img:  # photo with a slow zoom (in on even beats, out on odd) so it moves
+        BW, BH = int(W * 1.25), int(H * 1.25)
+        z = "min(1+0.0012*on,1.2)" if i % 2 == 0 else "max(1.2-0.0012*on,1)"
+        vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,"
+              "zoompan=z='%s':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=%dx%d:fps=%d,"
+              "eq=brightness=-0.10:saturation=1.15" % (BW, BH, BW, BH, z, W, H, FPS))
+        cmd = ["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(img), "-t", d,
+               "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(seg)]
+    else:  # nothing found: slow moving colour gradient so the video still works
         c0, c1 = [("0x14142b", "0x9c3d1e"), ("0x0b2a3d", "0x6b4a00"), ("0x1f1422", "0x8a3a2c"),
                   ("0x0d2f3a", "0x1f5c4a")][i % 4]
         src = "gradients=s=%dx%d:d=%s:speed=0.03:c0=%s:c1=%s:rate=%d" % (W, H, d, c0, c1, FPS)
@@ -248,8 +290,10 @@ def main():
     print("2/4 visuals ...")
     key = os.environ.get("PEXELS_API_KEY", "")
     if not key:
-        print("    (no PEXELS_API_KEY: using gradient backgrounds)")
+        print("    (no PEXELS_API_KEY: using openly licensed photos from Openverse)")
     segs = [make_segment(i, p, b["query"], key, work) for i, (p, b) in enumerate(zip(parts, script["beats"]))]
+    if CREDITS:
+        (OUT / (slug + ".credits.txt")).write_text("Photos:\n" + "\n".join(CREDITS) + "\n")
     print("3/4 captions ...")
     ass = work / "captions.ass"
     make_ass(parts, script.get("hook_text", script["title"].upper()), ass)
